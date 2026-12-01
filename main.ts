@@ -10,7 +10,14 @@
 // Run it:  MAKEFUN_OUTPUT_DIR=out node main.ts
 // It runs twice in the grader and both runs must write the same bytes.
 
-import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  cpSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-game.ts";
@@ -44,6 +51,9 @@ function main(): void {
     throw new Error("buildDossier wrote an empty dossier");
   }
   writeFileSync(join(OUTPUT_DIR, "dossier.json"), dossier);
+  // The grader reads /output as another user: make the dossier
+  // world-readable regardless of the process umask.
+  chmodSync(join(OUTPUT_DIR, "dossier.json"), 0o644);
 }
 
 main();
