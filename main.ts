@@ -10,7 +10,7 @@
 // Run it:  MAKEFUN_OUTPUT_DIR=out node main.ts
 // It runs twice in the grader and both runs must write the same bytes.
 
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-game.ts";
@@ -27,8 +27,14 @@ const CAPS = {
 };
 
 function main(): void {
-  rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  // In the grader /output is a mount point: the program may write inside
+  // it but must never remove, rename, recreate or chmod the directory
+  // itself (rmSync('/output') fails with EACCES and exits 1). Clear only
+  // the entries inside it; the directory starts empty there anyway.
   mkdirSync(OUTPUT_DIR, { recursive: true });
+  for (const entry of readdirSync(OUTPUT_DIR)) {
+    rmSync(join(OUTPUT_DIR, entry), { recursive: true, force: true });
+  }
   cpSync(join(REPO_ROOT, "game"), join(OUTPUT_DIR, "game"), { recursive: true });
   cpSync(join(REPO_ROOT, "screenshots"), join(OUTPUT_DIR, "screenshots"), {
     recursive: true,
