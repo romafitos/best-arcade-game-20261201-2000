@@ -3,6 +3,7 @@
 // freezes one frame and sets window.__shotReady for the capture tool:
 //   queen - boss wave 5: the Queen Hornet's dart ring, a 6+ grain chain at stake
 //   title - the title card over a live meadow
+//   swarm - wave 8: fourteen wasps hunting, a 10-grain haul far from the hive
 //   bank  - the moment a big haul lands in the hive (+score pop)
 //   over  - the game-over card with the final score and cause of death
 import { POLLEN, haulValue } from './config.js';
@@ -68,6 +69,21 @@ export function buildShot(name, seed) {
     game.streak = 2;
     game.lives = 2;
     game.banner = null;
+    game.popups = [];
+    return game;
+  }
+  if (name === 'swarm') {
+    // Wave 8: the escalation the wave table promises, a full sky of scouts,
+    // divers and hornets, with the bee greedy on a 10-grain chain far from home.
+    toWave(game, 8);
+    run(game, 2.5, POLLEN.maxCarry, true);
+    game.carry = [50, 150, 50, 50, 150, 50, 50, 150, 50, 50].map((points) => ({ points, golden: points > 50 }));
+    game.bee = { ...game.bee, x: 12.5, z: -6.5, invuln: 0 };
+    game.path = Array.from({ length: 200 }, (_, i) => ({ x: 12.5 + Math.sin(i * 0.05) * 1.5 - i * 0.02, z: -6.5 + i * 0.05 }));
+    game.score = 214750;
+    game.streak = 3;
+    game.lives = 1;
+    game.banner = { text: `WAVE ${game.wave}`, sub: `${game.wasps.length} WASPS HUNTING · BANK ${game.bankGoal} POLLEN`, ttl: 2 };
     game.popups = [];
     return game;
   }

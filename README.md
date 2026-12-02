@@ -30,7 +30,7 @@ Then open http://localhost:8080/ in a desktop browser. No build step, no network
 
 - `main.ts` — the make.fun entry program: copies `game/` and `screenshots/` to the output directory and writes `dossier.json`.
 - `game/src/` — one job per file: `config.js` (all tuning, carry multiplier, wave table), `seededRandom.js`, `gameRules.js` (state, pickup, banking, stings, waves), `flowerField.js` (flower/pollen logic), `waspBrains.js` (wasp AI), `meadowScene.js` (renderer, camera, set), `meshKit.js` (toon materials, outlines), `beeModel.js`, `waspModels.js`, `sceneSync.js` (3D view of the state), `hud.js` + `hud.css` (score, lives, wave, multiplier, cards), `input.js`, `soundSynth.js`, `shotDirector.js` (deterministic `?shot=` scenes), `main.js` (boot + loop).
-- `screenshots/` — four real renders of the game: wave-4 rush with a ×7 chain at stake, title, a big haul banked, game over.
+- `screenshots/` — four real renders of the game: the Queen Hornet boss wave with a ×7 chain at stake, the wave-8 swarm (14 wasps) with a ×10 haul, a big haul banked, game over.
 
 ---
 
