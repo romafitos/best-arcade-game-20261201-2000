@@ -1,0 +1,52 @@
+/* POLLEN PANIC — Bee Rush. HUD look: chunky arcade lettering with thick
+   dark outlines so every number reads on the bright meadow, even shrunk
+   to a thumbnail. Sized against the fixed 1280x720 stage. */
+html, body { margin: 0; height: 100%; background: #2c7a2a; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; font-family: "Noto Sans", "DejaVu Sans", "Arial Black", system-ui, sans-serif; font-weight: 900; }
+#stage { position: relative; width: 1280px; height: 720px; transform-origin: center; }
+#meadow { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; }
+#hud { position: absolute; inset: 0; pointer-events: none; color: #fff; }
+#hud * { box-sizing: border-box; font-weight: 900; }
+#hud { --o: #16110c; }
+.ink { text-shadow: -2px -2px 0 var(--o), 2px -2px 0 var(--o), -2px 2px 0 var(--o), 2px 2px 0 var(--o), 0px -2px 0 var(--o), 0px 2px 0 var(--o), -2px 0px 0 var(--o), 2px 0px 0 var(--o), 0 5px 0 var(--o); }
+
+.hud-top { position: absolute; top: 0; left: 0; right: 0; height: 128px; display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 22px; background: linear-gradient(#16110ccc, #16110c00); }
+.label { font-size: 22px; letter-spacing: 3px; color: #ffe14a; text-shadow: -2px -2px 0 var(--o), 2px -2px 0 var(--o), -2px 2px 0 var(--o), 2px 2px 0 var(--o), 0px -2px 0 var(--o), 0px 2px 0 var(--o), -2px 0px 0 var(--o), 2px 0px 0 var(--o), 0 4px 0 var(--o); }
+.score { text-align: center; }
+.score .value { font-size: 84px; line-height: 0.95; color: #fff; text-shadow: -4px -4px 0 var(--o), 4px -4px 0 var(--o), -4px 4px 0 var(--o), 4px 4px 0 var(--o), 0px -4px 0 var(--o), 0px 4px 0 var(--o), -4px 0px 0 var(--o), 4px 0px 0 var(--o), 0 7px 0 var(--o); }
+.lives .icons { display: flex; gap: 6px; margin-top: 4px; }
+.lives .life { width: 64px; height: 52px; }
+.lives .off { opacity: 0.25; filter: grayscale(1); }
+.wave { text-align: right; }
+.wave .value { font-size: 52px; color: #7dff6a; text-shadow: -3px -3px 0 var(--o), 3px -3px 0 var(--o), -3px 3px 0 var(--o), 3px 3px 0 var(--o), 0px -3px 0 var(--o), 0px 3px 0 var(--o), -3px 0px 0 var(--o), 3px 0px 0 var(--o), 0 6px 0 var(--o); }
+.wave .goal { font-size: 22px; color: #fff; text-shadow: -2px -2px 0 var(--o), 2px -2px 0 var(--o), -2px 2px 0 var(--o), 2px 2px 0 var(--o), 0px -2px 0 var(--o), 0px 2px 0 var(--o), -2px 0px 0 var(--o), 2px 0px 0 var(--o), 0 4px 0 var(--o); }
+
+.carry { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); align-items: center; gap: 18px; padding: 8px 26px 8px 16px; background: #16110cd9; border: 5px solid #ffd21f; border-radius: 22px; white-space: nowrap; }
+.carry .mult { font-size: 64px; line-height: 1; color: #ffd21f; text-shadow: -2px -2px 0 var(--o), 2px -2px 0 var(--o), -2px 2px 0 var(--o), 2px 2px 0 var(--o), 0px -2px 0 var(--o), 0px 2px 0 var(--o), -2px 0px 0 var(--o), 2px 0px 0 var(--o), 0 5px 0 var(--o); }
+.carry .stake { font-size: 26px; color: #fff; }
+.carry.hot { border-color: #ff4d4d; }
+.carry.hot .mult { color: #ff6b3d; }
+
+.bee-tag { position: absolute; transform: translate(-50%, -100%); font-size: 54px; color: #ffd21f; text-shadow: -3px -3px 0 var(--o), 3px -3px 0 var(--o), -3px 3px 0 var(--o), 3px 3px 0 var(--o), 0px -3px 0 var(--o), 0px 3px 0 var(--o), -3px 0px 0 var(--o), 3px 0px 0 var(--o), 0 6px 0 var(--o); }
+.bee-tag.hot { color: #ff6b3d; }
+.pop { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; text-shadow: -3px -3px 0 var(--o), 3px -3px 0 var(--o), -3px 3px 0 var(--o), 3px 3px 0 var(--o), 0px -3px 0 var(--o), 0px 3px 0 var(--o), -3px 0px 0 var(--o), 3px 0px 0 var(--o), 0 6px 0 var(--o); }
+
+.banner { position: absolute; top: 34%; left: 0; right: 0; text-align: center; }
+.banner .big { font-size: 110px; color: #ffd21f; text-shadow: -5px -5px 0 var(--o), 5px -5px 0 var(--o), -5px 5px 0 var(--o), 5px 5px 0 var(--o), 0px -5px 0 var(--o), 0px 5px 0 var(--o), -5px 0px 0 var(--o), 5px 0px 0 var(--o), 0 8px 0 var(--o); }
+.banner .sub { font-size: 36px; color: #fff; text-shadow: -2px -2px 0 var(--o), 2px -2px 0 var(--o), -2px 2px 0 var(--o), 2px 2px 0 var(--o), 0px -2px 0 var(--o), 0px 2px 0 var(--o), -2px 0px 0 var(--o), 2px 0px 0 var(--o), 0 5px 0 var(--o); }
+
+.card { position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%); text-align: center; padding: 26px 56px; background: #16110ce6; border: 8px solid #ffd21f; border-radius: 34px; box-shadow: 0 12px 0 #16110c; }
+.logo { font-size: 116px; line-height: 1; color: #ffd21f; text-shadow: -5px -5px 0 var(--o), 5px -5px 0 var(--o), -5px 5px 0 var(--o), 5px 5px 0 var(--o), 0px -5px 0 var(--o), 0px 5px 0 var(--o), -5px 0px 0 var(--o), 5px 0px 0 var(--o), 0 8px 0 var(--o); }
+.tagline { font-size: 28px; color: #7dff6a; margin: 6px 0 16px; }
+.rules { font-size: 27px; text-align: left; line-height: 1.5; font-family: system-ui, sans-serif; font-weight: 800; }
+.rules b { display: inline-block; width: 42px; height: 42px; margin-right: 12px; border-radius: 50%; background: #ffd21f; color: #16110c; text-align: center; line-height: 42px; }
+.rules i { color: #ffd21f; font-style: normal; }
+.press { margin-top: 16px; font-size: 32px; color: #fff; }
+.best { margin-top: 6px; font-size: 24px; color: #ffd21f; }
+.go { font-size: 112px; line-height: 1; color: #ff4d4d; text-shadow: -5px -5px 0 var(--o), 5px -5px 0 var(--o), -5px 5px 0 var(--o), 5px 5px 0 var(--o), 0px -5px 0 var(--o), 0px 5px 0 var(--o), -5px 0px 0 var(--o), 5px 0px 0 var(--o), 0 8px 0 var(--o); }
+.cause { margin-top: 8px; font-size: 30px; color: #ffb0b0; }
+.final-label { margin-top: 14px; font-size: 30px; color: #ffd21f; letter-spacing: 4px; }
+.final { font-size: 120px; line-height: 1; color: #fff; text-shadow: -4px -4px 0 var(--o), 4px -4px 0 var(--o), -4px 4px 0 var(--o), 4px 4px 0 var(--o), 0px -4px 0 var(--o), 0px 4px 0 var(--o), -4px 0px 0 var(--o), 4px 0px 0 var(--o), 0 7px 0 var(--o); }
+.stats { display: flex; gap: 28px; justify-content: center; margin-top: 12px; font-size: 24px; color: #ddd; }
+.stats b { color: #7dff6a; font-size: 34px; }
+.hint { position: absolute; bottom: 6px; right: 14px; font: 700 15px system-ui, sans-serif; color: #ffffffcc; }

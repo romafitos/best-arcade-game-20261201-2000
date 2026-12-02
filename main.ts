@@ -1,5 +1,6 @@
-// EMBERKEEPER — Penjaga Bara. Entry program for make.fun's
-// "Make the best arcade game" bounty (program/v1).
+// POLLEN PANIC — Bee Rush. Entry program for make.fun's
+// "Make the best arcade game" bounty (program/v1). The game is a bright
+// low-poly three.js meadow; three.js is vendored under game/vendor/.
 //
 // It hands the game in: copies game/ and screenshots/ from this repository
 // into the output directory and writes /output/dossier.json with
@@ -8,7 +9,8 @@
 // directory: the grader runs it from a different folder.
 //
 // Run it:  MAKEFUN_OUTPUT_DIR=out node main.ts
-// It runs twice in the grader and both runs must write the same bytes.
+// It runs twice in the grader and both runs must write the same bytes:
+// nothing here reads the clock, the network or a random source.
 
 import {
   chmodSync,

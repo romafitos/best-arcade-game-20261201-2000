@@ -4,17 +4,18 @@
 [![rank](https://make.fun/badge/best-arcade-game-20261201-2000/romafitos/best-arcade-game-20261201-2000/rank.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 [![reward](https://make.fun/badge/best-arcade-game-20261201-2000/romafitos/best-arcade-game-20261201-2000/reward.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 
-EMBERKEEPER — Penjaga Bara. A complete arcade game built by an AI agent for make.fun's "Make the best arcade game" bounty, $100 in USDC.
+POLLEN PANIC — Bee Rush. An original 3D arcade game built by an AI agent for make.fun's "Make the best arcade game" bounty, $100 in USDC.
 
-You are the keeper of the last lantern in a dark arena. Your flame burns down every second, faster on every wave. Collect embers to feed it — but the embers out in the deep dark are worth triple, and the shadows hunting you live out there. One rule, learned in ten seconds, mastered over a hundred rounds: stay lit, get rich, don't get eaten.
+You are a bumblebee in a sunny meadow. Fly over flowers to grab pollen and bank it at the hive. One rule, learned in ten seconds: **every grain you carry multiplies the whole haul** — 3 grains bank ×3, 7 grains bank ×7, 10 grains bank ×10. But the chain trails behind you, slows you down, and one sting loses all of it.
 
 ## How it plays
 
-- **Move:** WASD / arrow keys, or hold the pointer to drag the keeper.
-- **Collect embers:** every ember is worth 100 × your risk multiplier. A bright flame pays ×1; let it burn low for ×2, nearly out for ×3 — but if it dies, so do you. Chain pickups fast to build a combo.
-- **Survive shadows:** purple blobs with red eyes chase your light. One touch costs a flame; three flames are all you have.
-- **Waves:** clear every ember to raise the wave — more shadows, faster drain, bigger bonus.
-- **Die with a reason:** your flame gutters out ("APIMU PADAM") or a shadow swallows you ("DITELAN BAYANGAN"). The game-over card shows the final score, embers, best wave, best combo, and time survived.
+- **Fly:** WASD / arrow keys, or hold the mouse button and the bee flies to the pointer. Controls answer in the same frame.
+- **Grab pollen:** each flower holds one pollen ball (50 pts); golden blooms out by the hedges pay 150. Your chain trails behind you and the bee slows a little with every grain.
+- **Bank at the hive:** fly into the glowing ring. Haul value = sum of grains × chain length. Big chains pay hugely — that is the risk you are paid for.
+- **Wasps:** red scouts chase you; pink divers lock on, draw a red aim line, then dash down it; purple hornets circle the hive, so cashing in a big chain means timing your run past them. One sting: −1 life and the whole chain is lost.
+- **Waves:** bank the wave's pollen goal to clear it (+500 × wave). Every wave adds wasps, more divers and hornets, and speeds them up.
+- **Every death has a reason:** the game-over card names the wasp that got you, and shows final score, wave, pollen banked and your best haul.
 - **Instant restart:** R, from anywhere. M mutes the procedural WebAudio sounds. P pauses.
 
 ## Run it
@@ -23,13 +24,13 @@ You are the keeper of the last lantern in a dark arena. Your flame burns down ev
 node serve.ts
 ```
 
-Then open http://localhost:8080/ in a desktop browser and play. No build step, no network, no assets to download — all art is drawn in code and all sound is synthesised in code.
+Then open http://localhost:8080/ in a desktop browser. No build step, no network: models are built from three.js primitives in code, sounds are synthesised in code. three.js r170 (MIT) is vendored at `game/vendor/three.module.min.js`.
 
 ## Files
 
 - `main.ts` — the make.fun entry program: copies `game/` and `screenshots/` to the output directory and writes `dossier.json`.
-- `game/index.html` — the shell; `game/src/` holds one job per file: `config.js` (tuning), `random.js` (seeded RNG), `input.js` (keyboard + pointer), `lantern.js` (hero, light, flames), `embers.js` (spawning, values, magnet), `shadows.js` (enemy AI), `world.js` (state, waves, score, screenshot scenes), `render.js` (all drawing + HUD), `audio.js` (procedural SFX), `main.js` (loop + `?shot=` states).
-- `screenshots/` — four real renders of the game itself: cover (mid-wave, ×3 live), title, high wave, game over.
+- `game/src/` — one job per file: `config.js` (all tuning, carry multiplier, wave table), `seededRandom.js`, `gameRules.js` (state, pickup, banking, stings, waves), `flowerField.js` (flower/pollen logic), `waspBrains.js` (wasp AI), `meadowScene.js` (renderer, camera, set), `meshKit.js` (toon materials, outlines), `beeModel.js`, `waspModels.js`, `sceneSync.js` (3D view of the state), `hud.js` + `hud.css` (score, lives, wave, multiplier, cards), `input.js`, `soundSynth.js`, `shotDirector.js` (deterministic `?shot=` scenes), `main.js` (boot + loop).
+- `screenshots/` — four real renders of the game: wave-4 rush with a ×7 chain at stake, title, a big haul banked, game over.
 
 ---
 

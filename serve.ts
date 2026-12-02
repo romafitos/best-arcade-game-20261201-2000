@@ -1,4 +1,4 @@
-// EMBERKEEPER — Penjaga Bara. Tiny static server for local playtesting:
+// POLLEN PANIC — Bee Rush. Tiny static server for local playtesting:
 // serves game/ at http://localhost:8080 so the game can be played in a
 // desktop browser exactly as the grader's static host will serve it.
 //
@@ -45,5 +45,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`EMBERKEEPER on http://localhost:${PORT}/`);
+  console.log(`POLLEN PANIC on http://localhost:${PORT}/`);
 });

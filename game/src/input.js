@@ -1,92 +1,65 @@
-// EMBERKEEPER — Penjaga Bara. Keyboard (WASD / arrows) + pointer input.
-// Answers in the same frame: movement is read straight from the key set,
-// restart is a single keypress with no menu in the way.
+// POLLEN PANIC — Bee Rush. Keyboard and mouse input, read in the same
+// frame it happens: WASD or arrows fly the bee, or hold the mouse button
+// and the bee flies toward the pointer. R restarts instantly from anywhere.
+import * as THREE from 'three';
 
-const MOVE_KEYS = {
-  ArrowUp: [0, -1],
-  KeyW: [0, -1],
-  ArrowDown: [0, 1],
-  KeyS: [0, 1],
-  ArrowLeft: [-1, 0],
-  KeyA: [-1, 0],
-  ArrowRight: [1, 0],
-  KeyD: [1, 0],
+const KEYS = {
+  KeyW: [0, -1], ArrowUp: [0, -1],
+  KeyS: [0, 1], ArrowDown: [0, 1],
+  KeyA: [-1, 0], ArrowLeft: [-1, 0],
+  KeyD: [1, 0], ArrowRight: [1, 0],
 };
 
 export class Input {
-  constructor(canvas) {
-    this.keys = new Set();
-    this.pointer = { x: 0, y: 0, down: false, active: false };
+  constructor(canvas, camera) {
+    this.down = new Set();
     this.pressed = new Set();
+    this.pointer = null;
+    this.camera = camera;
     this.canvas = canvas;
-    this.onKeyDown = (event) => {
-      if (MOVE_KEYS[event.code] || event.code === 'Space') {
-        event.preventDefault();
-      }
-      if (!event.repeat) this.pressed.add(event.code);
-      this.keys.add(event.code);
-    };
-    this.onKeyUp = (event) => {
-      this.keys.delete(event.code);
-    };
-    this.onPointerMove = (event) => {
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / Math.max(1, rect.width);
-      const scaleY = canvas.height / Math.max(1, rect.height);
-      this.pointer.x = (event.clientX - rect.left) * scaleX;
-      this.pointer.y = (event.clientY - rect.top) * scaleY;
-      this.pointer.active = true;
-    };
-    this.onPointerDown = (event) => {
-      this.onPointerMove(event);
-      this.pointer.down = true;
-    };
-    this.onPointerUp = () => {
-      this.pointer.down = false;
-    };
-    this.onBlur = () => {
-      this.keys.clear();
-      this.pointer.down = false;
-    };
-    window.addEventListener('keydown', this.onKeyDown);
-    window.addEventListener('keyup', this.onKeyUp);
-    window.addEventListener('blur', this.onBlur);
-    canvas.addEventListener('pointermove', this.onPointerMove);
-    canvas.addEventListener('pointerdown', this.onPointerDown);
-    window.addEventListener('pointerup', this.onPointerUp);
+    addEventListener('keydown', (event) => {
+      if (!this.down.has(event.code)) this.pressed.add(event.code);
+      this.down.add(event.code);
+      if (KEYS[event.code] || event.code === 'Space') event.preventDefault();
+    });
+    addEventListener('keyup', (event) => this.down.delete(event.code));
+    addEventListener('blur', () => this.down.clear());
+    canvas.addEventListener('pointerdown', (event) => { this.pressed.add('Pointer'); this.aim(event); });
+    canvas.addEventListener('pointermove', (event) => { if (event.buttons) this.aim(event); });
+    addEventListener('pointerup', () => { this.pointer = null; });
   }
 
-  // Normalised movement vector from held keys, or null when idle.
-  moveVector() {
-    let x = 0;
-    let y = 0;
-    for (const code of this.keys) {
-      const v = MOVE_KEYS[code];
-      if (v) {
-        x += v[0];
-        y += v[1];
-      }
+  aim(event) {
+    const rect = this.canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, this.camera);
+    const hit = new THREE.Vector3();
+    if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.6), hit)) this.pointer = hit;
+  }
+
+  direction(bee) {
+    let dx = 0;
+    let dz = 0;
+    for (const code of this.down) {
+      if (KEYS[code]) { dx += KEYS[code][0]; dz += KEYS[code][1]; }
     }
-    if (x === 0 && y === 0) return null;
-    const len = Math.hypot(x, y);
-    return { x: x / len, y: y / len };
+    if (!dx && !dz && this.pointer) {
+      dx = this.pointer.x - bee.x;
+      dz = this.pointer.z - bee.z;
+      if (Math.hypot(dx, dz) < 0.4) dx = dz = 0;
+    }
+    return { dx, dz };
   }
 
-  // True once for the frame the key went down; call after reading.
-  wasPressed(code) {
-    return this.pressed.has(code);
+  // True once per key press.
+  took(code) {
+    const hit = this.pressed.has(code);
+    this.pressed.delete(code);
+    return hit;
   }
 
   endFrame() {
     this.pressed.clear();
-  }
-
-  detach() {
-    window.removeEventListener('keydown', this.onKeyDown);
-    window.removeEventListener('keyup', this.onKeyUp);
-    window.removeEventListener('blur', this.onBlur);
-    this.canvas.removeEventListener('pointermove', this.onPointerMove);
-    this.canvas.removeEventListener('pointerdown', this.onPointerDown);
-    window.removeEventListener('pointerup', this.onPointerUp);
   }
 }
