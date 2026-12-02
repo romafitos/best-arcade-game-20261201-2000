@@ -1,7 +1,7 @@
 // POLLEN PANIC — Bee Rush. Deterministic screenshot scenes. ?shot=NAME&seed=N
 // plays the real rules forward with a scripted pilot from a fixed seed,
 // freezes one frame and sets window.__shotReady for the capture tool:
-//   rush  - wave 4, a 7-grain chain (x7) with a diver locking on, hornet out
+//   queen - boss wave 5: the Queen Hornet's dart ring, a 6+ grain chain at stake
 //   title - the title card over a live meadow
 //   bank  - the moment a big haul lands in the hive (+score pop)
 //   over  - the game-over card with the final score and cause of death
@@ -54,19 +54,24 @@ export function buildShot(name, seed) {
     return game;
   }
   startGame(game);
-  toWave(game, 4);
-  if (name === 'rush') {
+  if (name === 'queen') {
+    toWave(game, 5);
+    // Fly the real boss fight forward until the Queen's first dart ring is
+    // out, then pose the bee mid-run with a 7-grain chain (x7) heading home.
     let guard = 0;
-    while (guard++ < 20000) {
-      run(game, DT, 7, true);
-      const diverAiming = game.wasps.some((w) => w.kind === 'diver' && w.phase === 'aim');
-      if (game.carry.length >= 7 && diverAiming && Math.hypot(game.bee.x, game.bee.z) > 7) break;
-    }
-    game.banner = null;
-    game.popups = game.popups.slice(-2);
+    while (guard++ < 4000 && !(game.darts.length >= 8 && game.darts[0].life < 3.4)) run(game, DT, 3, true);
+    game.boss.health = game.boss.maxHealth - 9;
+    game.carry = [50, 50, 150, 50, 50, 150, 50].map((points) => ({ points, golden: points > 50 }));
+    game.bee = { ...game.bee, x: -9.5, z: 5.5, heading: Math.atan2(9.5, -5.5) - Math.PI, invuln: 0 };
+    game.path = Array.from({ length: 160 }, (_, i) => ({ x: -9.5 - i * 0.07, z: 5.5 + i * 0.045 }));
+    game.score = 61250;
+    game.streak = 2;
     game.lives = 2;
+    game.banner = null;
+    game.popups = [];
     return game;
   }
+  toWave(game, 4);
   if (name === 'bank') {
     let guard = 0;
     while (guard++ < 40000) {
@@ -78,7 +83,7 @@ export function buildShot(name, seed) {
     return game;
   }
   // over: fly greedy with no help until the wasps win.
-  game.wave = Math.max(game.wave, 5);
+  toWave(game, 6);
   let guard = 0;
   while (game.mode === 'play' && guard++ < 200000) run(game, DT, 6, false);
   game.popups = [];

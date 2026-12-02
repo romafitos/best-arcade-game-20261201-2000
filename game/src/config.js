@@ -31,16 +31,31 @@ export function carryMultiplier(count) {
   return Math.max(1, count);
 }
 
-export function haulValue(grains) {
+export function haulValue(grains, streak = 1) {
   const sum = grains.reduce((total, grain) => total + grain.points, 0);
-  return sum * carryMultiplier(grains.length);
+  return sum * carryMultiplier(grains.length) * streak;
 }
 
 export const WASP = {
   scout: { radius: 0.8, speed: 4.2, turn: 2.4, points: 0 },
   diver: { radius: 0.85, speed: 3.0, dashSpeed: 22, aimSeconds: 1.1, dashSeconds: 0.7, restSeconds: 2.2 },
   hornet: { radius: 1.5, orbitRadius: 6.2, orbitSpeed: 0.55, wobble: 1.4 },
+  queen: { radius: 2.4, orbitRadius: 8.5, orbitSpeed: 0.32, volleySeconds: 2.6, warnSeconds: 0.8, darts: 10 },
 };
+
+// Boss waves: every BOSS_EVERY-th wave the Queen Hornet arrives. Her health
+// only drops when you bank: each banked haul hits her for its chain length.
+export const BOSS = { every: 5, health: 24, healthPerVisit: 8, clearBonus: 5000 };
+
+export const DART = { speed: 9, radius: 0.6, life: 4 };
+
+// Bank streak: every bank in a row without a sting adds +1 to the combo,
+// and the whole haul is multiplied by it again. A sting resets it.
+export const STREAK = { max: 3 };
+
+export const HOUSE_SCORES = [
+  ['BUZ', 64000], ['QNB', 42000], ['HNY', 26500], ['WSP', 14000], ['DRN', 6000],
+];
 
 // Wave table: how many of each wasp, the pollen to bank to clear the wave,
 // and how many flowers bloom golden. Past the table it keeps escalating.
@@ -53,6 +68,10 @@ export const WAVES = [
   { scouts: 5, divers: 4, hornets: 2, bankGoal: 26, golden: 3 },
 ];
 
+export function isBossWave(wave) {
+  return wave % BOSS.every === 0;
+}
+
 export function waveSpec(wave) {
   const index = Math.min(wave - 1, WAVES.length - 1);
   const extra = Math.max(0, wave - WAVES.length);
@@ -63,6 +82,7 @@ export function waveSpec(wave) {
     hornets: spec.hornets + Math.floor(extra / 3),
     bankGoal: spec.bankGoal + extra * 4,
     golden: spec.golden,
+    boss: isBossWave(wave),
     speedScale: 1 + 0.06 * (wave - 1),
   };
 }

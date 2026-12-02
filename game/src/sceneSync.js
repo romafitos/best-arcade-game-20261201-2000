@@ -5,10 +5,12 @@ import * as THREE from 'three';
 import { COLORS, POLLEN } from './config.js';
 import { buildBee, poseBee } from './beeModel.js';
 import { part, toon } from './meshKit.js';
-import { buildDiver, buildHornet, buildScout, flapWasp } from './waspModels.js';
+import { buildDiver, buildHornet, buildQueen, buildScout, flapWasp } from './waspModels.js';
 
 const PETAL_COLORS = [0xff5fa2, 0xffffff, 0x58b8ff, 0xff7a3d, 0xc58bff];
-const BUILDERS = { scout: buildScout, diver: buildDiver, hornet: buildHornet };
+const BUILDERS = { scout: buildScout, diver: buildDiver, hornet: buildHornet, queen: buildQueen };
+const RING_SIZE = { scout: 1.2, diver: 1.2, hornet: 2.2, queen: 3.4 };
+const RING_COLOR = { scout: COLORS.scout, diver: COLORS.diver, hornet: COLORS.hornet, queen: 0xb026ff };
 
 function buildFlower(index) {
   const flower = new THREE.Group();
@@ -62,7 +64,8 @@ export class SceneSync {
       scene.add(ball);
       this.trail.push(ball);
     }
-    this.waspMeshes = { scout: [], diver: [], hornet: [] };
+    this.waspMeshes = { scout: [], diver: [], hornet: [], queen: [] };
+    this.darts = [];
     this.aimLines = [];
   }
 
@@ -70,8 +73,8 @@ export class SceneSync {
     const pool = this.waspMeshes[kind];
     while (pool.length <= index) {
       const mesh = BUILDERS[kind]();
-      const size = kind === 'hornet' ? 2.2 : 1.2;
-      mesh.userData.ring = groundRing(kind === 'diver' ? COLORS.diver : kind === 'hornet' ? COLORS.hornet : COLORS.scout, size, size + 0.4, 0.6);
+      const size = RING_SIZE[kind];
+      mesh.userData.ring = groundRing(RING_COLOR[kind], size, size + 0.45, 0.6);
       this.scene.add(mesh, mesh.userData.ring);
       pool.push(mesh);
     }
@@ -115,15 +118,21 @@ export class SceneSync {
       ball.material = toon(grain.golden ? COLORS.golden : COLORS.pollen, grain.golden ? 0x803000 : 0x6a4a00);
     });
 
-    const used = { scout: 0, diver: 0, hornet: 0 };
+    const used = { scout: 0, diver: 0, hornet: 0, queen: 0 };
     let aims = 0;
     for (const wasp of game.wasps) {
       const mesh = this.waspMesh(wasp.kind, used[wasp.kind]++);
       mesh.visible = true;
-      mesh.position.set(wasp.x, wasp.kind === 'hornet' ? 2.2 : 1.5 + Math.sin(t * 5 + wasp.x) * 0.15, wasp.z);
+      const lift = wasp.kind === 'queen' ? 3.2 : wasp.kind === 'hornet' ? 2.2 : 1.5 + Math.sin(t * 5 + wasp.x) * 0.15;
+      mesh.position.set(wasp.x, lift, wasp.z);
       mesh.rotation.y = wasp.heading + Math.PI;
       mesh.userData.ring.visible = true;
       mesh.userData.ring.position.set(wasp.x, 0.1, wasp.z);
+      if (wasp.kind === 'queen') {
+        const warn = wasp.warn ? 1.4 + Math.abs(Math.sin(t * 18)) * 0.5 : 1;
+        mesh.userData.ring.scale.setScalar(warn);
+        mesh.userData.ring.material.color.set(wasp.warn ? 0xff1f3d : 0xb026ff);
+      }
       flapWasp(mesh, t + wasp.x);
       if (wasp.kind === 'diver' && (wasp.phase === 'aim' || wasp.phase === 'dash')) {
         const line = this.aimLine(aims++);
@@ -143,6 +152,19 @@ export class SceneSync {
       });
     }
     this.aimLines.forEach((line, i) => { if (i >= aims) line.visible = false; });
+
+    while (this.darts.length < game.darts.length) {
+      const dart = part(new THREE.ConeGeometry(0.55, 2.1, 8).rotateX(Math.PI / 2), 0xff2e5a, { emissive: 0x550010, rim: 0.08 });
+      this.scene.add(dart);
+      this.darts.push(dart);
+    }
+    this.darts.forEach((mesh, i) => {
+      const dart = game.darts[i];
+      mesh.visible = Boolean(dart);
+      if (!dart) return;
+      mesh.position.set(dart.x, 1.5, dart.z);
+      mesh.rotation.y = Math.atan2(dart.vx, dart.vz);
+    });
 
     const carrying = game.carry.length > 0;
     this.bankRing.material.color.set(carrying ? 0xfff36b : 0xffffff);

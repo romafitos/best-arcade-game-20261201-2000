@@ -78,6 +78,23 @@ export function buildHornet() {
   return wasp;
 }
 
+export function buildQueen() {
+  const queen = waspBody(0xb026ff, 2.2, 1.0);
+  const crown = new THREE.Group();
+  const band = part(new THREE.CylinderGeometry(0.75, 0.85, 0.4, 10), 0xffd21f, { rim: 0.06 });
+  crown.add(band);
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const point = part(new THREE.ConeGeometry(0.2, 0.6, 6), 0xffd21f, { rim: 0.05 });
+    point.position.set(Math.cos(a) * 0.7, 0.45, Math.sin(a) * 0.7);
+    crown.add(point);
+  }
+  crown.position.set(0, 1.25, -1.3);
+  queen.add(crown);
+  queen.scale.setScalar(1.25);
+  return queen;
+}
+
 export function flapWasp(wasp, time, rate = 40) {
   for (const { hinge, side } of wasp.userData.wings) {
     hinge.rotation.z = side * (0.3 + Math.sin(time * rate) * 0.6);

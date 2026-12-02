@@ -35,7 +35,7 @@ body { display: flex; align-items: center; justify-content: center; font-family:
 .banner .big { font-size: 110px; color: #ffd21f; text-shadow: -5px -5px 0 var(--o), 5px -5px 0 var(--o), -5px 5px 0 var(--o), 5px 5px 0 var(--o), 0px -5px 0 var(--o), 0px 5px 0 var(--o), -5px 0px 0 var(--o), 5px 0px 0 var(--o), 0 8px 0 var(--o); }
 .banner .sub { font-size: 36px; color: #fff; text-shadow: -2px -2px 0 var(--o), 2px -2px 0 var(--o), -2px 2px 0 var(--o), 2px 2px 0 var(--o), 0px -2px 0 var(--o), 0px 2px 0 var(--o), -2px 0px 0 var(--o), 2px 0px 0 var(--o), 0 5px 0 var(--o); }
 
-.card { position: absolute; left: 50%; top: 53%; transform: translate(-50%, -50%); text-align: center; padding: 26px 56px; background: #16110ce6; border: 8px solid #ffd21f; border-radius: 34px; box-shadow: 0 12px 0 #16110c; }
+.card { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); text-align: center; padding: 26px 56px; background: #16110ce6; border: 8px solid #ffd21f; border-radius: 34px; box-shadow: 0 12px 0 #16110c; }
 .logo { font-size: 116px; line-height: 1; color: #ffd21f; text-shadow: -5px -5px 0 var(--o), 5px -5px 0 var(--o), -5px 5px 0 var(--o), 5px 5px 0 var(--o), 0px -5px 0 var(--o), 0px 5px 0 var(--o), -5px 0px 0 var(--o), 5px 0px 0 var(--o), 0 8px 0 var(--o); }
 .tagline { font-size: 28px; color: #7dff6a; margin: 6px 0 16px; }
 .rules { font-size: 27px; text-align: left; line-height: 1.5; font-family: system-ui, sans-serif; font-weight: 800; }
@@ -43,10 +43,21 @@ body { display: flex; align-items: center; justify-content: center; font-family:
 .rules i { color: #ffd21f; font-style: normal; }
 .press { margin-top: 16px; font-size: 32px; color: #fff; }
 .best { margin-top: 6px; font-size: 24px; color: #ffd21f; }
-.go { font-size: 112px; line-height: 1; color: #ff4d4d; text-shadow: -5px -5px 0 var(--o), 5px -5px 0 var(--o), -5px 5px 0 var(--o), 5px 5px 0 var(--o), 0px -5px 0 var(--o), 0px 5px 0 var(--o), -5px 0px 0 var(--o), 5px 0px 0 var(--o), 0 8px 0 var(--o); }
+.go { font-size: 76px; line-height: 1; color: #ff4d4d; text-shadow: -5px -5px 0 var(--o), 5px -5px 0 var(--o), -5px 5px 0 var(--o), 5px 5px 0 var(--o), 0px -5px 0 var(--o), 0px 5px 0 var(--o), -5px 0px 0 var(--o), 5px 0px 0 var(--o), 0 8px 0 var(--o); }
 .cause { margin-top: 8px; font-size: 30px; color: #ffb0b0; }
-.final-label { margin-top: 14px; font-size: 30px; color: #ffd21f; letter-spacing: 4px; }
-.final { font-size: 120px; line-height: 1; color: #fff; text-shadow: -4px -4px 0 var(--o), 4px -4px 0 var(--o), -4px 4px 0 var(--o), 4px 4px 0 var(--o), 0px -4px 0 var(--o), 0px 4px 0 var(--o), -4px 0px 0 var(--o), 4px 0px 0 var(--o), 0 7px 0 var(--o); }
-.stats { display: flex; gap: 28px; justify-content: center; margin-top: 12px; font-size: 24px; color: #ddd; }
-.stats b { color: #7dff6a; font-size: 34px; }
+.final-label { margin-top: 6px; font-size: 30px; color: #ffd21f; letter-spacing: 4px; }
+.final { font-size: 84px; line-height: 1; color: #fff; text-shadow: -4px -4px 0 var(--o), 4px -4px 0 var(--o), -4px 4px 0 var(--o), 4px 4px 0 var(--o), 0px -4px 0 var(--o), 0px 4px 0 var(--o), -4px 0px 0 var(--o), 4px 0px 0 var(--o), 0 7px 0 var(--o); }
+.stats { display: flex; gap: 28px; justify-content: center; margin-top: 4px; font-size: 24px; color: #ddd; }
+.stats b { color: #7dff6a; font-size: 30px; }
 .hint { position: absolute; bottom: 6px; right: 14px; font: 700 15px system-ui, sans-serif; color: #ffffffcc; }
+
+.hi { color: #fff; }
+.carry .streak { font-size: 28px; padding: 4px 14px; border-radius: 12px; background: #ff7ad9; color: #16110c; }
+.bossbar { position: absolute; top: 128px; left: 50%; transform: translateX(-50%); width: 560px; text-align: center; }
+.bossbar .name { font-size: 26px; color: #ff9ae6; text-shadow: -2px -2px 0 var(--o), 2px -2px 0 var(--o), -2px 2px 0 var(--o), 2px 2px 0 var(--o); }
+.bossbar .track { height: 26px; margin-top: 4px; border: 5px solid #16110c; border-radius: 14px; background: #3a1030; overflow: hidden; }
+.bossbar .fill { height: 100%; background: linear-gradient(#ff7ad9, #b026ff); }
+.table { margin: 8px auto 0; width: 440px; font-size: 21px; text-align: left; }
+.table div { display: grid; grid-template-columns: 50px 1fr auto; padding: 2px 12px; color: #ddd; }
+.table div.you { background: #ffd21f; color: #16110c; border-radius: 10px; }
+.over-card .press { margin-top: 8px; font-size: 26px; }

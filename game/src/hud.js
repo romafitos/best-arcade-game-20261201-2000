@@ -16,10 +16,11 @@ export class Hud {
     root.innerHTML = `
       <div class="hud-top">
         <div class="lives"><div class="label">LIVES</div><div class="icons"></div></div>
-        <div class="score"><div class="value">0</div><div class="label">SCORE</div></div>
+        <div class="score"><div class="value">0</div><div class="label">SCORE <span class="hi"></span></div></div>
         <div class="wave"><div class="value">WAVE 1</div><div class="goal"></div></div>
       </div>
-      <div class="carry"><span class="mult">x1</span><span class="stake"></span></div>
+      <div class="bossbar"><div class="name">QUEEN HORNET</div><div class="track"><div class="fill"></div></div></div>
+      <div class="carry"><span class="mult">x1</span><span class="stake"></span><span class="streak"></span></div>
       <div class="bee-tag"></div>
       <div class="pops"></div>
       <div class="banner"></div>
@@ -43,6 +44,13 @@ export class Hud {
   render(game) {
     const playing = game.mode === 'play';
     this.el('.score .value').textContent = fmt(game.score);
+    this.el('.score .hi').textContent = `· HI ${fmt(Math.max(game.best, game.table[0].score, game.score))}`;
+    const bossbar = this.el('.bossbar');
+    bossbar.style.display = playing && game.boss ? 'block' : 'none';
+    if (game.boss) {
+      this.el('.bossbar .fill').style.width = `${(100 * game.boss.health) / game.boss.maxHealth}%`;
+      this.el('.bossbar .name').textContent = `QUEEN HORNET  ${game.boss.health} / ${game.boss.maxHealth}`;
+    }
     this.el('.lives .icons').innerHTML = Array.from({ length: 3 }, (_, i) =>
       `<span class="${i < game.lives ? 'on' : 'off'}">${BEE_ICON}</span>`).join('');
     this.el('.wave .value').textContent = `WAVE ${game.wave}`;
@@ -56,6 +64,9 @@ export class Hud {
     this.el('.carry .stake').textContent = count
       ? `${fmt(atStake(game))} AT STAKE — BANK AT THE HIVE!`
       : 'GRAB POLLEN · LONGER CHAIN = BIGGER MULTIPLIER';
+    const streak = this.el('.carry .streak');
+    streak.style.display = game.streak > 1 ? 'inline-block' : 'none';
+    streak.textContent = `STREAK x${game.streak}`;
 
     const tag = this.el('.bee-tag');
     tag.style.display = playing && count ? 'block' : 'none';
@@ -104,9 +115,12 @@ export class Hud {
         <div class="final">${fmt(game.score)}</div>
         <div class="stats">
           <span>WAVE <b>${game.wave}</b></span>
-          <span>POLLEN BANKED <b>${game.totalBanked}</b></span>
+          <span>BANKED <b>${game.totalBanked}</b></span>
           <span>BEST HAUL <b>${fmt(game.bestHaul)}</b></span>
+          <span>STREAK <b>x${game.bestStreak}</b></span>
         </div>
+        <div class="table">${game.table.map((row, i) =>
+          `<div class="${row.fresh ? 'you' : ''}"><span>${i + 1}</span><span>${row.name}</span><span>${fmt(row.score)}</span></div>`).join('')}</div>
         <div class="press">PRESS R TO FLY AGAIN</div>`;
     }
   }
